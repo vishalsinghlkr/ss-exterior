@@ -261,6 +261,18 @@ export default function HomePage() {
       tag: "Acoustic Wall",
       desc: "Symmetrical master bedroom headboard installation combining rich walnut vertical flutes, ivory acoustic center panels, and warm designer brass lighting sconces.",
     },
+    {
+      id: "charcoal-louver-elevation",
+      title: "Charcoal ACP & Vertical Louver Elevation",
+      category: "Exterior Facade Cladding",
+      type: "exterior",
+      image: "/images/projects/project-charcoal-louver-elevation.jpg",
+      location: "Gurugram, Haryana",
+      materials: "Matte Charcoal ACP Cladding + Vertical Fluted Louvers + Toughened Glass Railings",
+      highlight: "Modern Pergola Cutouts & Seamless Balcony Fascia",
+      tag: "Charcoal Facade",
+      desc: "Contemporary multi-story residential facade featuring matte charcoal ACP paneling, vertical fluted louver columns, rooftop pergola cutouts, and frameless glass balcony balustrades.",
+    },
   ];
 
   const filteredProjects = portfolioProjects.filter((p) => {
