@@ -1,32 +1,82 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { siteConfig } from "@/config/site";
-import AppProviders from "@/providers/AppProviders";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import Architectural3DBackground from "@/components/3d/Architectural3DBackground";
 import "./globals.css";
 
+const manrope = localFont({
+  src: [
+    { path: "../../public/fonts/manrope-regular.ttf", weight: "400" },
+    { path: "../../public/fonts/manrope-medium.ttf", weight: "500" },
+    { path: "../../public/fonts/manrope-bold.ttf", weight: "700" },
+  ],
+  variable: "--font-body",
+  display: "swap",
+});
+const cormorant = localFont({
+  src: [
+    {
+      path: "../../public/fonts/cormorant-regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/cormorant-italic.ttf",
+      weight: "400",
+      style: "italic",
+    },
+  ],
+  variable: "--font-display",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: {
-    default: `${siteConfig.name} | Premium Interiors, Exteriors & Architectural Facades`,
-    template: `%s | ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
+  metadataBase: new URL(siteConfig.url),
+  title: "SS Exterior | Modern Facades. Timeless Landmarks.",
+  description:
+    "Distinctive facades, thoughtful interiors and complete elevation solutions in Gurugram and Delhi NCR. Explore ACP, HPL, louvers, structural framing and the SS Exterior project collection.",
   keywords: [
     "SS Exterior",
-    "ACP Paneling",
-    "HPL Cladding",
-    "WPC Louvers",
-    "Architectural Facades Gurugram",
-    "Wooden Flooring Sohna",
-    "Aluminium Work Delhi NCR",
-    "Elevation Works",
+    "Facade design Gurugram",
+    "ACP cladding",
+    "HPL panels",
+    "WPC louvers",
+    "Elevation works Delhi NCR",
+    "Interior wall panels",
   ],
-  authors: [{ name: "SS Exterior" }],
-  icons: {
-    icon: "/images/logo.jpg",
-    apple: "/images/logo.jpg",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "SS Exterior | Modern Facades. Timeless Landmarks.",
+    description: siteConfig.description,
+    type: "website",
+    locale: "en_IN",
+    siteName: "SS Exterior",
+    url: "/",
+    images: [
+      {
+        url: "/images/refined/facade-campaign.webp",
+        width: 1122,
+        height: 1402,
+        alt: "SS Exterior architectural facades and design",
+      },
+    ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "SS Exterior | Facades & Architectural Design",
+    images: ["/images/refined/facade-campaign.webp"],
+  },
+  icons: {
+    icon: "/brand/ss-monogram.svg",
+    apple: "/brand/apple-touch-icon.png",
+  },
+  robots: { index: true, follow: true },
+};
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#202522",
 };
 
 export default function RootLayout({
@@ -34,15 +84,38 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const business = {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    image: `${siteConfig.url}/images/refined/curved-residence-editorial.webp`,
+    telephone: "+917905080922",
+    email: siteConfig.contact.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "U289, Vashnav Enclave, Near Indian Gas, Sector 67",
+      addressLocality: "Gurugram",
+      addressRegion: "Haryana",
+      postalCode: "122101",
+      addressCountry: "IN",
+    },
+    areaServed: ["Gurugram", "Delhi NCR"],
+    sameAs: [siteConfig.contact.instagram],
+    taxID: siteConfig.contact.gst,
+  };
   return (
-    <html lang="en" className="light" suppressHydrationWarning>
-      <body className="min-h-screen flex flex-col font-sans bg-[#FAF9F6] text-slate-900 antialiased selection:bg-[#D4AF37] selection:text-slate-950">
-        <AppProviders>
-          <Architectural3DBackground />
-          <Navbar />
-          <main className="flex-1 relative z-10">{children}</main>
-          <Footer />
-        </AppProviders>
+    <html lang="en" className={`${manrope.variable} ${cormorant.variable}`}>
+      <body>
+        <Navbar />
+        <main id="main-content">{children}</main>
+        <Footer />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(business).replace(/</g, "\\u003c"),
+          }}
+        />
       </body>
     </html>
   );

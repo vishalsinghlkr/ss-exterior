@@ -1,9 +1,7 @@
 "use client";
 
-import React, { useEffect } from "react";
-import Button from "@mui/material/Button";
-import Typography from "@mui/material/Typography";
-import RefreshIcon from "@mui/icons-material/Refresh";
+import { useEffect } from "react";
+import { ArrowUpRight, RotateCcw } from "lucide-react";
 
 export default function ErrorBoundary({
   error,
@@ -13,29 +11,31 @@ export default function ErrorBoundary({
   reset: () => void;
 }) {
   useEffect(() => {
-    // Log error to an error reporting service
-    console.error("App boundary error caught:", error);
+    console.error("SS Exterior page error:", error);
   }, [error]);
-
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
-      <div className="rounded-2xl border border-rose-200 bg-rose-50/60 dark:border-rose-900/50 dark:bg-rose-950/30 p-8 max-w-md w-full">
-        <Typography variant="h5" className="font-bold text-rose-700 dark:text-rose-400">
-          Something went wrong!
-        </Typography>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-          {error.message || "An unexpected error occurred while rendering this page."}
-        </p>
-        <div className="mt-6">
-          <Button
-            variant="contained"
-            color="error"
-            onClick={() => reset()}
-            startIcon={<RefreshIcon />}
-          >
-            Try Again
-          </Button>
-        </div>
+    <div className="container" style={{ minHeight: "65vh", paddingBlock: 90 }}>
+      <p className="eyebrow">A moment, please</p>
+      <h1 style={{ fontSize: "clamp(45px, 7vw, 85px)", marginTop: 24 }}>
+        Let’s try that again.
+      </h1>
+      <p
+        style={{
+          color: "var(--muted)",
+          marginBlock: "25px 35px",
+          lineHeight: 1.8,
+        }}
+      >
+        The page couldn’t finish loading. You can try again or speak with our
+        studio directly.
+      </p>
+      <div style={{ display: "flex", gap: 25, flexWrap: "wrap" }}>
+        <button className="button button-dark" onClick={reset}>
+          <RotateCcw size={16} /> Reload the view
+        </button>
+        <a className="button button-gold" href="tel:+917905080922">
+          Call the studio <ArrowUpRight size={16} />
+        </a>
       </div>
     </div>
   );

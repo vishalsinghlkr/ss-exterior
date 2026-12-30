@@ -5,7 +5,7 @@ export const siteConfig = {
     "We deliver high-grade architectural products and precision installation services that bring modern elegance, durability, and superior craftsmanship to your residential and commercial projects.",
   description:
     "Premier provider of end-to-end Interior, Exterior, and Architectural Facade solutions in Gurugram, Delhi NCR and across India. Specializing in ACP Work, HPL Cladding, WPC Louvers & Decking, Wooden Flooring, MS Structural & Fabrication, and All Elevation Works.",
-  url: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_APP_URL || "https://ssexterior.in",
   contact: {
     // Both Key Personnel from Official Visiting Card
     partners: [
@@ -33,7 +33,7 @@ export const siteConfig = {
     whatsapp: "https://wa.me/917905080922?text=Hello%20SS%20Exterior,%20I%20would%20like%20to%20get%20a%20free%20consultation.",
     whatsappSecondary: "https://wa.me/917982522313?text=Hello%20SS%20Exterior,%20I%20would%20like%20to%20get%20a%20free%20consultation.",
     instagram:
-      "https://www.instagram.com/ssexteri_or?utm_source=qr&cnvx=MWwxZm55YnVsbWMxcw==",
+      "https://www.instagram.com/ssexteri_or/",
     address: {
       plot: "U289, Vashnav Enclave",
       street: "Near Indian Gas, Sector 67",

@@ -1,0 +1,48 @@
+{
+  "curved-residence-original": {
+    "source": "project-curved-facade-lighting - Copy.jpg",
+    "width": 736,
+    "height": 920,
+    "treatment": "original photograph, WebP delivery encoding"
+  },
+  "timber-villa": {
+    "source": "project-villa-dark-soffits - Copy.jpg",
+    "width": 543,
+    "height": 1024,
+    "treatment": "original photograph, WebP delivery encoding"
+  },
+  "woodland-bungalow": {
+    "source": "project-bungalow-wood-louvers - Copy.jpg",
+    "width": 576,
+    "height": 1024,
+    "treatment": "original photograph, WebP delivery encoding"
+  },
+  "linear-residence": {
+    "source": "project-residential-elevation-3story.jpg",
+    "width": 735,
+    "height": 1008,
+    "treatment": "original photograph, WebP delivery encoding"
+  },
+  "fluted-interior": {
+    "source": "project-interior-fluted-wall.jpg",
+    "width": 480,
+    "height": 600,
+    "treatment": "original photograph, WebP delivery encoding"
+  },
+  "dualtone-interior": {
+    "source": "project-interior-dualtone-louvers.jpg",
+    "width": 736,
+    "height": 977,
+    "treatment": "original photograph, WebP delivery encoding"
+  },
+  "charcoal-residence": {
+    "source": "project-charcoal-louver-elevation.jpg",
+    "width": 768,
+    "height": 1024,
+    "treatment": "original photograph, WebP delivery encoding"
+  },
+  "curved-residence-editorial": {
+    "source": "project-curved-facade-lighting - Copy.jpg",
+    "treatment": "AI-refined editorial architectural visual; original retained in the project gallery"
+  }
+}
